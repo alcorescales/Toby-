@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toby — Free AI OFM Training: Start Making Money With AI Models Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #f8faff;
+      --bg2:        #f0f4ff;
+      --bg3:        #e8eeff;
+      --surface:    #ffffff;
+      --surface2:   #f4f7ff;
+      --border:     rgba(37,99,235,0.10);
+      --border2:    rgba(37,99,235,0.20);
+
+      --blue:       #2563eb;
+      --blue-lt:    #3b82f6;
+      --blue-vlt:   #60a5fa;
+      --blue-dim:   #1d4ed8;
+      --blue-glow:  rgba(37,99,235,0.18);
+      --blue-pale:  rgba(37,99,235,0.06);
+      --blue-mid:   rgba(37,99,235,0.12);
+
+      --text:       #0f1729;
+      --text2:      #4b5a7a;
+      --text3:      #94a3b8;
+
+      --danger:     #ef4444;
+      --success:    #22c55e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* SUBTLE DOT GRID */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── TOP BAR ── */
+    #topbar {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border2);
+      box-shadow: 0 1px 20px rgba(37,99,235,0.06);
+      padding: 9px 20px;
+      display: flex; align-items: center;
+      justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--danger); flex-shrink: 0;
+      animation: pdot 2s ease-in-out infinite;
+    }
+    @keyframes pdot {
+      0%,100%{ box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+      50%    { box-shadow: 0 0 0 7px rgba(239,68,68,0); }
+    }
+    .tb-live {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--danger);
+    }
+    .tb-div { width: 1px; height: 14px; background: var(--border2); }
+    .tb-date { font-size: 12px; color: var(--text2); font-weight: 600; }
+    .tb-urg  { font-size: 12px; color: var(--blue); font-weight: 700; }
+    .tb-btn  {
+      background: var(--blue); color: #fff;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 4px;
+      text-decoration: none; transition: background .2s;
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.25);
+    }
+    .tb-btn:hover { background: var(--blue-dim); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; z-index: 1;
+      padding: 90px 20px 70px; text-align: center; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 1100px; height: 700px;
+      background: radial-gradient(ellipse at 50% 30%,
+        rgba(37,99,235,0.09) 0%,
+        rgba(37,99,235,0.03) 45%,
+        transparent 72%);
+      pointer-events: none;
+    }
+    /* decorative arc */
+    #hero::after {
+      content: ''; position: absolute;
+      bottom: -1px; left: 0; right: 0; height: 60px;
+      background: var(--bg2);
+      clip-path: ellipse(55% 100% at 50% 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1.5px solid var(--blue); color: var(--blue);
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      letter-spacing: .2em; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 4px;
+      margin-bottom: 28px; background: var(--blue-pale);
+    }
+    .ey-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pdot 2.2s ease-in-out infinite; }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 108px);
+      line-height: .92; letter-spacing: .025em;
+      text-transform: uppercase; color: var(--text);
+      margin-bottom: 26px;
+    }
+    h1 .hl     { color: var(--blue); }
+    h1 .hl-out {
+      -webkit-text-stroke: 2px var(--blue-lt);
+      color: transparent;
+    }
+
+    .subhead {
+      font-size: clamp(16px, 2.2vw, 19px); color: var(--text2);
+      max-width: 660px; margin: 0 auto 44px;
+      font-weight: 400; line-height: 1.8;
+    }
+    .subhead strong { color: var(--blue-dim); font-weight: 700; }
+
+    /* VSL */
+    .vsl-wrap {
+      max-width: 780px; margin: 0 auto 44px;
+      border-radius: 10px; overflow: hidden;
+      border: 1.5px solid var(--border2);
+      box-shadow:
+        0 0 0 6px rgba(37,99,235,0.05),
+        0 4px 40px rgba(37,99,235,0.12),
+        0 20px 60px rgba(0,0,0,0.08);
+      position: relative;
+    }
+    .vsl-wrap::before { content: ''; display: block; padding-top: 56.25%; }
+    .vsl-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+    /* EVENT META */
+    .ev-meta { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 36px; flex-wrap: wrap; }
+    .ev-item { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--text2); font-weight: 500; }
+    .ev-item strong { color: var(--text); font-weight: 700; }
+    .ev-item svg { color: var(--blue); opacity: .7; }
+
+    /* COUNTDOWN */
+    .cd-label {
+      font-family: 'Space Mono', monospace; font-size: 10px;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--text3); margin-bottom: 14px;
+    }
+    .countdown { display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin-bottom: 40px; }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; }
+    .cd-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1;
+      color: var(--text); background: var(--surface);
+      border: 1.5px solid var(--border2);
+      border-top: 3px solid var(--blue);
+      min-width: 80px; text-align: center;
+      padding: 8px 12px; border-radius: 6px;
+      box-shadow: 0 2px 16px rgba(37,99,235,0.07);
+      position: relative; overflow: hidden;
+    }
+    .cd-num::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(37,99,235,0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .cd-lbl {
+      font-family: 'Space Mono', monospace; font-size: 9px;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text3); margin-top: 7px;
+    }
+    .cd-sep { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--text3); padding-top: 8px; line-height: 1; }
+
+    /* CTA */
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--blue);
+      color: #fff; font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: .12em; text-transform: uppercase;
+      padding: 18px 52px; border-radius: 6px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .25s;
+      box-shadow:
+        0 0 0 0 rgba(37,99,235,0),
+        0 4px 24px rgba(37,99,235,0.35),
+        0 1px 4px rgba(0,0,0,0.1);
+      position: relative; overflow: hidden;
+    }
+    .cta-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    }
+    .cta-btn:hover {
+      background: var(--blue-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.15), 0 8px 32px rgba(37,99,235,0.4), 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .cta-btn:active { transform: translateY(0); }
+
+    .scarcity { font-size: 13px; color: var(--danger); margin-top: 14px; font-weight: 700; letter-spacing: .02em; }
+
+    /* SOCIAL PROOF */
+    .soc-proof {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-top: 48px; padding-top: 36px;
+      border-top: 1.5px solid var(--border2); flex-wrap: wrap;
+    }
+    .avatars { display: flex; }
+    .av {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2.5px solid var(--surface); margin-left: -10px;
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .av:first-child { margin-left: 0; }
+    .proof-txt { font-size: 13px; color: var(--text2); font-weight: 500; }
+    .proof-txt strong { color: var(--blue-dim); font-weight: 700; }
+    .stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+    .sec-inner { max-width: 920px; margin: 0 auto; padding: 88px 20px; }
+
+    .sec-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace; font-size: 10px;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 14px;
+    }
+    .sec-tag::before { content: ''; display: block; width: 20px; height: 2px; background: var(--blue); border-radius: 2px; }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5.5vw, 64px);
+      line-height: .95; letter-spacing: .02em;
+      margin-bottom: 52px; color: var(--text);
+    }
+
+    /* ── AGENDA ── */
+    #agenda { background: var(--bg2); }
+    .agenda-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .ag-item {
+      display: grid; grid-template-columns: 68px 1fr;
+      background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.05);
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity .5s, transform .5s;
+    }
+    .ag-item.visible { opacity: 1; transform: translateX(0); }
+    .ag-item:nth-child(1){ transition-delay: .00s; }
+    .ag-item:nth-child(2){ transition-delay: .07s; }
+    .ag-item:nth-child(3){ transition-delay: .14s; }
+    .ag-item:nth-child(4){ transition-delay: .21s; }
+    .ag-item:nth-child(5){ transition-delay: .28s; }
+    .ag-item:hover { border-color: var(--blue); box-shadow: 0 4px 24px rgba(37,99,235,0.12); transform: translateX(2px); }
+    .ag-item.visible:hover { transform: translateX(2px); }
+
+    .ag-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 32px;
+      color: var(--blue); display: flex; align-items: center;
+      justify-content: center; background: var(--blue-pale);
+      border-right: 1.5px solid var(--border2); padding: 24px 0;
+    }
+    .ag-body { padding: 22px 26px; }
+    .ag-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 16px; color: var(--text); margin-bottom: 7px; letter-spacing: -.01em;
+    }
+    .ag-desc { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+    /* ── HOST ── */
+    #host { background: var(--bg); }
+    .host-grid { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+
+    .host-img-wrap {
+      position: relative;
+    }
+    .host-img-wrap::before {
+      content: ''; position: absolute;
+      inset: -3px; border-radius: 12px; z-index: 0;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-vlt) 100%);
+    }
+    .host-img-wrap::after {
+      content: ''; position: absolute;
+      bottom: -24px; left: 50%; transform: translateX(-50%);
+      width: 70%; height: 40px;
+      background: var(--blue); filter: blur(28px); opacity: .2; z-index: 0;
+    }
+    .host-photo {
+      position: relative; z-index: 1; width: 100%;
+      aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 10px; display: block;
+    }
+    .host-init {
+      position: relative; z-index: 1; width: 100%;
+      aspect-ratio: 4/5; background: var(--surface2);
+      border-radius: 10px; display: none;
+      align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px; color: var(--blue); letter-spacing: 4px;
+    }
+
+    /* BADGE ON PHOTO */
+    .host-badge {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 2; background: var(--blue); color: #fff;
+      font-family: 'Space Mono', monospace; font-size: 10px;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+    }
+
+    .host-name { font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1; letter-spacing: .04em; margin-bottom: 6px; color: var(--text); }
+    .host-tag  { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin-bottom: 22px; }
+    .host-bio  { font-size: 15px; color: var(--text2); line-height: 1.85; margin-bottom: 34px; }
+    .host-bio strong { color: var(--blue-dim); font-weight: 700; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .stat-box {
+      background: var(--surface2); border: 1.5px solid var(--border2);
+      border-radius: 8px; padding: 20px 14px; text-align: center;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity .5s, transform .5s;
+      box-shadow: 0 2px 10px rgba(37,99,235,0.06);
+    }
+    .stat-box.visible { opacity: 1; transform: translateY(0); }
+    .stat-box:nth-child(1){ transition-delay: .00s; }
+    .stat-box:nth-child(2){ transition-delay: .10s; }
+    .stat-box:nth-child(3){ transition-delay: .20s; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--blue); display: block; margin-bottom: 4px; line-height: 1; }
+    .stat-lbl  { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--bg2); }
+    .testi-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+
+    .tc {
+      background: var(--surface); border: 1.5px solid var(--border2);
+      border-radius: 10px; padding: 26px;
+      box-shadow: 0 2px 16px rgba(37,99,235,0.06);
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .5s, transform .5s;
+    }
+    .tc.visible { opacity: 1; transform: translateY(0); }
+    .tc:nth-child(1){ transition-delay: .00s; }
+    .tc:nth-child(2){ transition-delay: .10s; }
+    .tc:nth-child(3){ transition-delay: .20s; }
+    .tc:nth-child(4){ transition-delay: .30s; }
+    .tc:hover { border-color: var(--blue); box-shadow: 0 4px 28px rgba(37,99,235,0.12); }
+
+    .tc-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--bg3); border-radius: 6px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--border2); position: relative; overflow: hidden;
+    }
+    .tc-thumb::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.07) 0%, transparent 100%);
+    }
+    .play-icon {
+      width: 52px; height: 52px;
+      background: rgba(37,99,235,0.12);
+      border: 1.5px solid rgba(37,99,235,0.3);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      position: relative; z-index: 1; backdrop-filter: blur(4px);
+      transition: background .2s;
+    }
+    .tc:hover .play-icon { background: rgba(37,99,235,0.22); }
+
+    .tc-stars  { color: #f59e0b; font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+    .tc-quote  { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 16px; font-style: italic; }
+    .tc-quote strong { color: var(--blue-dim); font-style: normal; font-weight: 700; }
+    .tc-name   { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: .08em; color: var(--blue); }
+    .tc-role   { font-size: 12px; color: var(--text3); font-family: 'Space Mono', monospace; }
+
+    /* ── FEATURES STRIP ── */
+    #features { background: var(--blue); }
+    .features-strip {
+      max-width: 920px; margin: 0 auto;
+      padding: 40px 20px;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 32px; text-align: center;
+    }
+    .feat-item { color: #fff; }
+    .feat-icon { font-size: 28px; margin-bottom: 8px; }
+    .feat-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .06em; margin-bottom: 4px; }
+    .feat-desc  { font-size: 13px; opacity: .8; line-height: 1.6; }
+
+    /* ── REGISTER ── */
+    #register { background: var(--bg); }
+
+    .form-outer {
+      max-width: 580px; margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border2);
+      border-radius: 12px; padding: 48px 44px;
+      box-shadow:
+        0 0 0 6px rgba(37,99,235,0.05),
+        0 8px 48px rgba(37,99,235,0.10),
+        0 2px 8px rgba(0,0,0,0.05);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s, transform .6s;
+    }
+    .form-outer.visible { opacity: 1; transform: translateY(0); }
+
+    .form-title { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: .04em; text-align: center; margin-bottom: 4px; line-height: 1; color: var(--text); }
+    .form-sub   { font-size: 13px; color: var(--text2); text-align: center; margin-bottom: 32px; font-family: 'Space Mono', monospace; letter-spacing: .06em; }
+
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--text3); margin-bottom: 7px; }
+    .fg input {
+      width: 100%; background: var(--bg2);
+      border: 1.5px solid var(--border2); border-radius: 6px;
+      color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px; padding: 13px 16px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .fg input::placeholder { color: var(--text3); }
+    .fg input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+
+    .form-submit { width: 100%; justify-content: center; margin-top: 10px; font-size: 20px; padding: 17px 24px; }
+
+    .privacy { font-size: 11px; color: var(--text3); text-align: center; margin-top: 14px; line-height: 1.65; font-family: 'Space Mono', monospace; }
+
+    /* ── FINAL CTA ── */
+    #finalcta { background: var(--bg2); text-align: center; }
+    #finalcta .sec-inner { padding: 80px 20px; }
+
+    .fcta-hl { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 7vw, 82px); line-height: .95; letter-spacing: .02em; margin-bottom: 18px; color: var(--text); }
+    .fcta-sub { font-size: 17px; color: var(--text2); max-width: 540px; margin: 0 auto 38px; font-weight: 400; line-height: 1.75; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text); padding: 36px 20px;
+      text-align: center; position: relative; z-index: 1;
+    }
+    .ft-tag  { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: .15em; color: var(--blue-vlt); margin-bottom: 8px; }
+    .ft-copy { font-size: 12px; color: rgba(255,255,255,0.35); font-family: 'Space Mono', monospace; }
+
+    .div-line { width: 100%; height: 1.5px; background: linear-gradient(90deg, transparent, var(--border2), transparent); position: relative; z-index: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      .host-grid { grid-template-columns: 1fr; }
+      .host-img-wrap { max-width: 240px; margin: 0 auto; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .features-strip { grid-template-columns: 1fr; gap: 20px; }
+      .form-outer { padding: 32px 22px; }
+      .cd-num { font-size: 44px; min-width: 64px; }
+      .cd-unit { min-width: 64px; }
+    }
+    @media(max-width:480px){
+      h1 { font-size: 46px; }
+      .sec-inner { padding: 60px 16px; }
+      .tb-div { display: none; }
+      .stats-row { grid-template-columns: 1fr; }
+      .cd-num { font-size: 36px; min-width: 52px; padding: 6px 8px; }
+      .cd-unit { min-width: 52px; }
+      .cd-sep { font-size: 32px; }
+      .cta-btn { font-size: 18px; padding: 16px 28px; }
+      .features-strip { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="pulse-dot"></div>
+    <span class="tb-live">🔴 Free Live Training</span>
+    <div class="tb-div"></div>
+    <span class="tb-date">Monday, March 16 · 8:00 PM ET</span>
+    <div class="tb-div"></div>
+    <span class="tb-urg">⚡ Limited seats — claim yours free</span>
+    <a href="#register" class="tb-btn">Register Free →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">
+        <span class="ey-dot"></span>
+        Free Training &nbsp;·&nbsp; March 16, 2026 &nbsp;·&nbsp; AI OFM Masterclass
+      </div>
+
+      <h1>
+        <span class="hl">The AI Gold Rush</span><br>
+        Is Happening<br>
+        <span class="hl-out">Right Now</span>
+      </h1>
+
+      <p class="subhead">
+        For <strong>everyday people who want real online income</strong> — not theory, not someday. Toby has been building AI model income for <strong>3 years</strong> and is handing you the exact system that's working <em>right now</em>, before the crowd catches on.
+      </p>
+
+      <div class="vsl-wrap">
+        <iframe
+          src="https://www.loom.com/embed/f5c767203ab440e5ac68c166cc4e2efe?autoplay=0"
+          allowfullscreen allow="autoplay; fullscreen"
+          title="Toby — AI OFM Training Preview"
+        ></iframe>
+      </div>
+
+      <div class="ev-meta">
+        <div class="ev-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <strong>Monday, March 16, 2026</strong>
+        </div>
+        <div class="ev-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <strong>8:00 PM ET</strong>
+        </div>
+        <div class="ev-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <strong>100% Free · Online</strong>
+        </div>
+      </div>
+
+      <div>
+        <p class="cd-label">Training starts in</p>
+        <div class="countdown">
+          <div class="cd-unit"><div class="cd-num" id="cd-d">07</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+
+      <a href="#register" class="cta-btn">🚀 Claim My Free Spot Now</a>
+      <p class="scarcity">⚠ Only 200 spots available — 154 already claimed</p>
+
+      <div class="soc-proof">
+        <div class="avatars">
+          <div class="av" style="background:#2563eb;">JK</div>
+          <div class="av" style="background:#3b82f6;">ML</div>
+          <div class="av" style="background:#1d4ed8;">TR</div>
+          <div class="av" style="background:#60a5fa;color:#1e3a8a;">SP</div>
+          <div class="av" style="background:#2563eb;">DW</div>
+        </div>
+        <span class="proof-txt"><strong>Thousands of people</strong> already building AI model income with Toby's system</span>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div style="font-size:11px;color:var(--text3);font-family:'Space Mono',monospace;">Rated 5/5 by students</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- AGENDA -->
+  <section id="agenda">
+    <div class="sec-inner">
+      <div class="sec-tag">What You'll Learn</div>
+      <div class="sec-title">Inside This Free Training</div>
+      <div class="agenda-list">
+
+        <div class="ag-item">
+          <div class="ag-num">01</div>
+          <div class="ag-body">
+            <div class="ag-title">Why Right Now Is the Best Time Ever to Start AI OFM</div>
+            <div class="ag-desc">Toby breaks down exactly why AI content creation is easier, faster, and more profitable than at any point in the last 3 years — and why the platforms paying creators are growing rapidly. You'll see the real market evidence that makes this a once-in-a-generation window.</div>
+          </div>
+        </div>
+
+        <div class="ag-item">
+          <div class="ag-num">02</div>
+          <div class="ag-body">
+            <div class="ag-title">How to Build a Realistic, Revenue-Ready AI Model in Minutes</div>
+            <div class="ag-desc">No tech skills, no design experience, no expensive software. Toby will show you live how to go from zero to a fully built AI model persona in under 10 minutes using only free and low-cost tools. One image is all you need to get started — then you can generate unlimited more.</div>
+          </div>
+        </div>
+
+        <div class="ag-item">
+          <div class="ag-num">03</div>
+          <div class="ag-body">
+            <div class="ag-title">The Platform Playbook: Where to Post &amp; How to Go Viral Fast</div>
+            <div class="ag-desc">Discover the exact platforms Toby uses to drive traffic and subscribers to AI models — including why one platform just received £22M in funding and is about to explode in reach. You'll leave knowing precisely where to post and how to build an audience that converts.</div>
+          </div>
+        </div>
+
+        <div class="ag-item">
+          <div class="ag-num">04</div>
+          <div class="ag-body">
+            <div class="ag-title">From Views to Revenue: Turning Followers Into Paying Fans</div>
+            <div class="ag-desc">Toby will walk you through the simple monetisation steps that turn social media attention into consistent daily income — the same steps he used to generate $10K/month even when the AI tools were basic compared to today. With today's tech, the ceiling is far higher.</div>
+          </div>
+        </div>
+
+        <div class="ag-item">
+          <div class="ag-num">05</div>
+          <div class="ag-body">
+            <div class="ag-title">Your 30-Day Action Plan: Start &amp; Profit Before Everyone Else Does</div>
+            <div class="ag-desc">Most people watch content, nod along, and do nothing. In this final section you'll get a clear 30-day roadmap so you can take real action the moment this training ends — and get results before the mainstream catches on to what's already working right now.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section id="features">
+    <div class="features-strip">
+      <div class="feat-item">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">No Experience Needed</div>
+        <div class="feat-desc">Anyone can follow Toby's system — complete beginners are already going viral within days of starting.</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🏠</div>
+        <div class="feat-title">100% From Home</div>
+        <div class="feat-desc">Build and manage your AI agency entirely online, on your own schedule, from anywhere in the world.</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📈</div>
+        <div class="feat-title">The Market Is Growing Fast</div>
+        <div class="feat-desc">AI model platforms are receiving millions in investment right now — meaning more revenue opportunity for you every single day.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- HOST -->
+  <section id="host">
+    <div class="sec-inner">
+      <div class="sec-tag">Your Host</div>
+      <div class="host-grid">
+        <div class="host-img-wrap">
+          <img
+            class="host-photo"
+            src="none_intentionally_invalid"
+            alt="Toby"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="host-init">T</div>
+          <div class="host-badge">3 Years AI OFM</div>
+        </div>
+        <div>
+          <div class="host-name">Toby</div>
+          <div class="host-tag">👑 3 Years Making AI Models Money</div>
+          <p class="host-bio">
+            When most people had never heard of AI influencers, <strong>Toby was already making $10K a month</strong> building and monetising AI model content — back when the tools were clunky and the platforms were small. That was three years ago.<br><br>
+            Today, the AI tools are <strong>dramatically more powerful</strong>, the platforms are growing fast with fresh investment, and the window to get in before the crowd is wide open. Toby has seen this space evolve from the ground up and knows exactly how it plays out — because he's lived every stage of it.<br><br>
+            He's not selling theory or recycled content. <strong>This is the live playbook</strong> of someone actively building AI model income right now, sharing exactly what's working in 2026 — before everyone else figures it out.
+          </p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-num">3 Yrs</span>
+              <span class="stat-lbl">AI OFM Experience</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">$10K+</span>
+              <span class="stat-lbl">Monthly (Early Days)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">5★</span>
+              <span class="stat-lbl">Rated Program</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="sec-inner">
+      <div class="sec-tag">Student Results</div>
+      <div class="sec-title">People Who Took Action.</div>
+      <div class="testi-grid">
+
+        <div class="tc">
+          <div class="tc-thumb">
+            <div class="play-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--blue)"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"I followed Toby's tutorial on a Sunday afternoon, had my AI model live by evening, and <strong>it went viral within 4 days</strong>. I had no tech skills at all. The whole process took me less than an hour. Properly life-changing stuff."</p>
+          <div class="tc-name">Jake K.</div>
+          <div class="tc-role">AI Model Creator · Manchester, UK</div>
+        </div>
+
+        <div class="tc">
+          <div class="tc-thumb">
+            <div class="play-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--blue)"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"Month one I made <strong>£3,400 completely from home</strong>. I was sceptical because I'd tried dropshipping and SMMA before and got nowhere. This is different — the market is growing, the tools are easy, and Toby gives you the exact steps."</p>
+          <div class="tc-name">Mia L.</div>
+          <div class="tc-role">AI Agency Owner · Birmingham, UK</div>
+        </div>
+
+        <div class="tc">
+          <div class="tc-thumb">
+            <div class="play-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--blue)"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"I was working a 9-5 and started this as a side project. <strong>By month 3 I replaced my salary</strong>. The AI tools Toby recommends are so simple — I genuinely spend about 2 hours a day on this now. Wish I'd started 6 months earlier."</p>
+          <div class="tc-name">Tom R.</div>
+          <div class="tc-role">Full-Time AI Operator · London, UK</div>
+        </div>
+
+        <div class="tc">
+          <div class="tc-thumb">
+            <div class="play-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--blue)"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-quote">"I followed the exact model-building steps, posted on the platforms Toby told me to, and <strong>made my first £500 in week two</strong>. I'm scaling now. This isn't complicated — it's just about following the system and actually doing it."</p>
+          <div class="tc-name">Sophie P.</div>
+          <div class="tc-role">AI Content Creator · Glasgow, UK</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- REGISTER -->
+  <section id="register">
+    <div class="sec-inner">
+      <div class="sec-tag" style="display:flex;justify-content:center;">Secure Your Seat</div>
+      <div class="sec-title" style="text-align:center;">Join The Free Training</div>
+      <div class="form-outer">
+        <div class="form-title">Register For Free</div>
+        <p class="form-sub">Mon 16 Mar · 8PM ET · Online · 100% Free</p>
+        <div class="fg">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Your first name" autocomplete="given-name" />
+        </div>
+        <div class="fg">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" placeholder="your@email.com" autocomplete="email" />
+        </div>
+        <div class="fg">
+          <label for="fphone">Phone <span style="color:var(--text3);font-weight:400;">(Optional — SMS reminder)</span></label>
+          <input type="tel" id="fphone" placeholder="+44 7700 000000" autocomplete="tel" />
+        </div>
+        <button class="cta-btn form-submit" onclick="handleReg()">🔒 Save My Free Spot →</button>
+        <p class="privacy">🔐 100% secure. We never share your data. Registering opts you in to event reminders only.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- FINAL CTA -->
+  <section id="finalcta">
+    <div class="sec-inner">
+      <div class="sec-tag" style="display:inline-flex;">Don't Wait</div>
+      <div class="fcta-hl">
+        The Window Is<br>
+        <span style="color:var(--blue);">Open Right Now</span>
+      </div>
+      <p class="fcta-sub">
+        Every week you wait is a week someone else gets ahead. Toby built $10K/month with worse tools than what's free today. The market is growing. The platforms are scaling. The only thing missing is you in the room on March 16th.
+      </p>
+      <a href="#register" class="cta-btn">🚀 Claim My Free Spot Now</a>
+      <p class="scarcity" style="margin-top:16px;">⚠ Only 200 seats — registration closes at capacity</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-tag">Learn Fast. Build Smart. Get Paid.</div>
+    <div class="ft-copy">© 2026 Toby · All Rights Reserved · Results may vary. This training is 100% free.</div>
+  </footer>
+
+  <script>
+    // COUNTDOWN — March 16 2026 8PM ET = March 17 2026 01:00 UTC
+    (function(){
+      var target = new Date('2026-03-17T01:00:00Z');
+      function pad(n){ return String(n).padStart(2,'0'); }
+      function tick(){
+        var diff = target - new Date();
+        if(diff <= 0){
+          ['cd-d','cd-h','cd-m','cd-s'].forEach(function(id){ document.getElementById(id).textContent='00'; });
+          return;
+        }
+        document.getElementById('cd-d').textContent = pad(Math.floor(diff/86400000));
+        document.getElementById('cd-h').textContent = pad(Math.floor((diff%86400000)/3600000));
+        document.getElementById('cd-m').textContent = pad(Math.floor((diff%3600000)/60000));
+        document.getElementById('cd-s').textContent = pad(Math.floor((diff%60000)/1000));
+      }
+      tick(); setInterval(tick,1000);
+    })();
+
+    // SCROLL FADE-IN
+    (function(){
+      var els = document.querySelectorAll('.ag-item,.tc,.stat-box,.form-outer');
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      },{threshold:0.1});
+      els.forEach(function(el){ obs.observe(el); });
+    })();
+
+    // FORM HANDLER
+    function handleReg(){
+      var n = document.getElementById('fname').value.trim();
+      var e = document.getElementById('femail').value.trim();
+      if(!n||!e){ alert('Please enter your name and email to register.'); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){ alert('Please enter a valid email address.'); return; }
+      var btn = document.querySelector('.form-submit');
+      btn.innerHTML = "✅ You're Registered! Check Your Email.";
+      btn.style.background = '#16a34a';
+      btn.style.color = '#fff';
+      btn.style.pointerEvents = 'none';
+      btn.style.boxShadow = '0 4px 24px rgba(22,163,74,0.3)';
+    }
+  </script>
+</body>
+</html>
